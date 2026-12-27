@@ -1,0 +1,10 @@
+.DS_Store
+._*
+macOS/build/
+windows/out/
+windows/origres/
+linux/origres/
+__pycache__/
+linux/.venv/
+*.bak
+*.log
