@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="guehie">
+  <meta name="description" content="guehie 制作的 IBM Rapid Access Keyboard IIIe（SK-8809）快捷键工具。试用八键映射，下载 Windows、macOS 和 Linux 配套软件和 A4 实测卷标。">
+  <title>Rapid Access · IBM SK-8809 快捷键设置与 A4 卷标</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="#top"><img src="mark.svg" width="45" height="32" alt="">Rapid Access</a>
+      <nav aria-label="主导航">
+        <a href="#demo">试按彩键</a><a href="#download">软件下载</a><a href="#paper">打印卷标</a><a href="#compatibility">兼容性</a>
+      </nav>
+      <a class="author" href="https://github.com/guehie" aria-label="制作者 guehie 的 GitHub 主页">guehie <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="intro">
+      <div class="wrap">
+        <div class="headline">
+          <div>
+            <div class="model">IBM Rapid Access Keyboard IIIe · SK-8809 <a href="#compatibility">USB 04B3:300A</a></div>
+            <h1 id="intro">八颗快捷键，<wbr>随你定义。</h1>
+            <p>一键打开常用应用、文件或网站。用 A4 纸印出新卷标，装回键盘。</p>
+          </div>
+          <div class="actions">
+            <a class="button" href="#download">选择系统下载 <span aria-hidden="true">↓</span></a>
+            <span>Windows · macOS · Linux</span>
+          </div>
+        </div>
+        <div class="stage" id="demo">
+          <div class="instrument">
+            <div class="keyboard-photo">
+              <img src="sk-8809.jpg" width="2048" height="1152" alt="IBM SK-8809 实拍，原装卷标下方是从黑色电子邮件键到白色等待键的一排八颗窄键" fetchpriority="high">
+              <div class="slot" aria-hidden="true"><div class="tape" hidden></div></div>
+              <div class="caps" role="group" aria-label="试按照片中的八颗彩键"></div>
+            </div>
+            <div class="photo-bar">
+              <span>SK-8809 <span class="detail">　/　八键实拍</span></span>
+              <div class="photos">
+                <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMt6E0MXjSIHJBQpoRptrwSNVteDWe5jBOiqlUeB6N-4PN-zYXa_TOo0NY4yoHEh3oSHN6iJvtXRiKChvaDIIDuZOMOWCILwRCJtqfiiZRH2r0a-8EhpbP5qG_aFnNycOaaC7XGF8_Nfc/s1600/ibm_sk8809_02.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看甲虫工作室拍摄的 SK-8809 正面全图，新窗口打开">正面全图 ↗</a>
+                <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjA4xsdUXb6eRVDrBqLjYfSnIolvxYsHgrZKVV9wCOsyJAwoF-_lIHhDKE7_YtKXplAPKTmlXSznJdGBEbgrzeoZ2YTS4JD_wK4cfGcfOlNjQ4S1mDF74NhGj8gpBiGItnwiYmsPPgncDs/s1600/ibm_sk8809_01.jpg" target="_blank" rel="noopener noreferrer" aria-label="查看甲虫工作室拍摄的 SK-8809 斜侧全图，新窗口打开">斜侧全图 ↗</a>
+              </div>
+            </div>
+          </div>
+          <div class="demo-line">
+            <span class="indicator" aria-hidden="true"></span>
+            <strong id="result" aria-live="polite"></strong>
+            <button id="cycle" type="button" aria-pressed="false"><i></i><span>轮播演示</span></button>
+          </div>
+          <p class="tip">点击照片里的彩键，或用左右方向键切换。<a href="#paper">为这颗键改名 ↘</a></p>
+        </div>
+      </div>
+      <noscript><style>.caps,.demo-line,.tip,.edit,.edit-options,.illustration,.switch{display:none}</style>启用 JavaScript 可试按彩键。下载链接可直接使用。</noscript>
+    </section>
+    <section id="download" class="wrap" aria-labelledby="pick">
+      <div class="download-title">
+        <div>
+          <div class="eyebrow">桌面软件　/　v0.2.0</div>
+          <h2 id="pick">选一颗键，设一个动作。</h2>
+          <p>在顶部点选彩键，在左侧选动作，在右侧设置目标。没接键盘也能先编辑和预览卷标。</p>
+        </div>
+        <div class="switch" role="group" aria-label="切换软件截图外观">
+          <button type="button" id="day" aria-pressed="true">浅色</button>
+          <button type="button" id="night" aria-pressed="false">深色</button>
+        </div>
+      </div>
+      <div class="systems">
+        <div class="platforms" role="group" aria-label="选择操作系统" hidden>
+          <button type="button" aria-controls="windows">Windows</button>
+          <button type="button" aria-controls="macOS">macOS</button>
+          <button type="button" aria-controls="linux">Linux</button>
+        </div>
+        <article id="windows">
+          <div class="setup">
+            <h3>Windows 10 / 11</h3>
+            <p class="build">便携预览版　·　免安装</p>
+            <p>除了应用、文件和网站，还可以分配组合键和系统功能。比如将深蓝键设为 <span class="chord"><kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></span>，按一下就能截屏。</p>
+            <ol>
+              <li>退出旧版设置程序和后台，解压后打开 <code>RapidAccess.exe</code>。</li>
+              <li>按 <span class="chord"><kbd>Ctrl</kbd> + <kbd>S</kbd></span> 应用当前键。关闭窗口后，程序留在系统托盘。</li>
+            </ol>
+            <a class="button" href="downloads/Rapid-Access-Windows.zip" download>下载 Windows 版 <span aria-hidden="true">↓</span></a>
+            <small>ZIP · 未签名 · 等待键默认由系统处理</small>
+          </div>
+          <a class="shot" href="windows.png" aria-label="放大 Windows 界面"><img src="windows.png" alt="Windows 设置界面，顶部选择彩键，左侧选择动作，右侧配置系统功能" width="1110" height="774" loading="lazy"></a>
+        </article>
+        <article id="macOS">
+          <div class="setup">
+            <h3>macOS 13 及以上</h3>
+            <p class="build">实验版　·　Apple 芯片与 Intel</p>
+            <p>把常用的应用、文件夹或网址拖入右侧设置区。用 <span class="chord"><kbd>⌘</kbd> + <kbd>1</kbd></span> 至 <kbd>8</kbd> 切换键位，在菜单栏随时打开设置。</p>
+            <ol>
+              <li>解压后将 <code>Rapid Access.app</code> 放入「应用程序」。</li>
+              <li>监听实体键盘需在「隐私与安全性」中允许输入监控。授权后点「重新连接」。</li>
+            </ol>
+            <a class="button" href="downloads/Rapid-Access-macOS.zip" download>下载 macOS 版 <span aria-hidden="true">↓</span></a>
+            <small>ZIP · 仅本地签名，未公证</small>
+          </div>
+          <a class="shot" href="macOS.png" aria-label="放大 macOS 界面"><img src="macOS.png" alt="macOS 设置界面，原生窗口配合八键卷标与动作侧栏" width="2000" height="1400" loading="lazy"></a>
+        </article>
+        <article id="linux">
+          <div class="setup">
+            <h3>Linux 桌面</h3>
+            <p class="build">实验版　·　Python 3.10+ 与 Qt 6</p>
+            <p>给常用目录、应用和网址各留一颗键。用 <span class="chord"><kbd>Ctrl</kbd> + <kbd>R</kbd></span> 试运行，用 <span class="chord"><kbd>Ctrl</kbd> + <kbd>S</kbd></span> 保存全部修改。</p>
+            <ol>
+              <li>准备好 venv、pip 和中文字体。解压后，以普通用户进入程序目录。</li>
+              <li>首次运行 <code>sh start.sh --setup</code> 联网安装依赖。之后运行 <code>sh start.sh</code>。</li>
+            </ol>
+            <a class="button" href="downloads/Rapid-Access-Linux.zip" download>下载 Linux 版 <span aria-hidden="true">↓</span></a>
+            <small>ZIP · 设备权限说明见包内 HID.md</small>
+          </div>
+          <a class="shot" href="linux.png" aria-label="放大 Linux 界面"><img src="linux.png" alt="Linux 设置界面，Qt 离屏预览" width="2000" height="1400" loading="lazy"></a>
+        </article>
+      </div>
+      <p class="notice">三个版本均待实物键盘验证。Windows 截图来自 CrossOver，Linux 截图来自 Qt 离屏环境。<a href="#compatibility">查看适配范围与使用提醒 ↓</a></p>
+    </section>
+    <section id="paper">
+      <div class="wrap design">
+        <div class="copy">
+          <div class="eyebrow">卷标打印　/　A4 纵向</div>
+          <h2>写下键名，装回原位。</h2>
+          <p>这里可以试排。改名后，<a href="#demo">上方实拍图</a>会同步预览新卷标。要打印自己的键名，请在桌面软件里设置并生成卷标。</p>
+          <div class="edit">
+            <label>功能键<select id="key"></select></label>
+            <label>卷标名称<input id="name" type="text" maxlength="14" autocomplete="off" spellcheck="false"></label>
+          </div>
+          <div class="edit-options">
+            <button id="reset" type="button">恢复示例</button>
+            <span>最多 7 个汉字或 14 个英文字符</span>
+          </div>
+        </div>
+        <div class="illustration">
+          <div class="worktop">
+            <div class="dimension">213 mm</div>
+            <div class="closeup">
+              <div class="keyboard-photo">
+                <img src="sk-8809.jpg" width="2048" height="1152" alt="卷标安装位置与实际彩键的对应关系" loading="lazy">
+                <div class="slot"><div class="tape" id="label" aria-hidden="true"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="switches">
+            <div class="switch" role="group" aria-label="卷标配色">
+              <button type="button" id="color" aria-pressed="true">八色</button>
+              <button type="button" id="mono" aria-pressed="false">黑白</button>
+            </div>
+            <button id="rotate" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3v6h6M4 9a9 9 0 1 1 0 7"/></svg>演示安装</button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap specs">
+        <div><strong>200 mm</strong>平行长边</div>
+        <div><strong>13 mm</strong>高度与斜切偏移</div>
+        <div><strong>25 mm</strong>每格长边</div>
+        <div><strong>45° / 135°</strong>两端内角</div>
+      </div>
+      <div class="wrap pdf">
+        <p>第 3 页是校准框。以实际大小 100% 打印，关闭适应页面，核对 100 mm 标尺。成品只剪外框，顺时针转 90°，电子邮件键朝左。</p>
+        <a href="downloads/Rapid-Access-A4.pdf" download>下载 A4 示例与校准页（PDF）</a>
+      </div>
+    </section>
+    <section class="wrap support" id="compatibility" aria-labelledby="hardware">
+      <div>
+        <div class="eyebrow">兼容性　/　USB HID</div>
+        <h2 id="hardware">我的键盘能用吗？</h2>
+        <p><strong>IBM SK-8809</strong><br>Rapid Access Keyboard IIIe<br>也称 USB RAK III Lite</p>
+        <p class="id">VID 04B3　PID 300A</p>
+        <p class="credit">整机照片出自<a href="https://bugworkshop.blogspot.com/2018/07/ibmsk-8809-usb.html?m=0">甲虫工作室 ↗</a>。<br>八键特写取自项目实拍。</p>
+      </div>
+      <div>
+        <details open>
+          <summary>先查 USB 标识，再看键盘背面的编号</summary>
+          <p>本版仅识别 <code>04B3:300A</code>。Windows 在设备管理器中查看「属性 → 详细信息 → 硬件 ID」，Mac 打开「系统信息 → USB」，Linux 运行 <code>lsusb</code>。三端的按键响应仍待实机验证。</p>
+        </details>
+        <details open>
+          <summary>同款键盘还有哪些地区版？</summary>
+          <p>IBM 维修手册列出了 39 个 IIIe 备件编号（FRU）。编号可用来核对键帽布局，能否触发快捷键还取决于 USB 标识和按键数据格式。</p>
+          <dl class="variants">
+            <div><dt>中文 / 美式</dt><dd>19K1915</dd></div>
+            <div><dt>美式英语</dt><dd>19K1910</dd></div>
+            <div><dt>英式英语</dt><dd>19K1945</dd></div>
+            <div><dt>日语</dt><dd>19K1928</dd></div>
+            <div><dt>德语</dt><dd>19K1922</dd></div>
+            <div><dt>法语</dt><dd>19K1919</dd></div>
+          </dl>
+          <details class="more">
+            <summary>其余 33 个备件编号</summary>
+            <dl class="variants">
+              <div><dt>日语</dt><dd>19K1908</dd></div>
+              <div><dt>阿拉伯语</dt><dd>19K1911</dd></div>
+              <div><dt>比利时法语</dt><dd>19K1912</dd></div>
+              <div><dt>比利时英语</dt><dd>19K1913</dd></div>
+              <div><dt>保加利亚语</dt><dd>19K1914</dd></div>
+              <div><dt>捷克语</dt><dd>19K1916</dd></div>
+              <div><dt>丹麦语</dt><dd>19K1917</dd></div>
+              <div><dt>荷兰语</dt><dd>19K1918</dd></div>
+              <div><dt>加拿大法语</dt><dd>19K1920</dd></div>
+              <div><dt>加拿大法语</dt><dd>19K1921</dd></div>
+              <div><dt>希腊语</dt><dd>19K1923</dd></div>
+              <div><dt>希伯来语</dt><dd>19K1924</dd></div>
+              <div><dt>匈牙利语</dt><dd>19K1925</dd></div>
+              <div><dt>冰岛语</dt><dd>19K1926</dd></div>
+              <div><dt>意大利语</dt><dd>19K1927</dd></div>
+              <div><dt>拉美西班牙语</dt><dd>19K1930</dd></div>
+              <div><dt>挪威语</dt><dd>19K1931</dd></div>
+              <div><dt>波兰语</dt><dd>19K1932</dd></div>
+              <div><dt>葡萄牙语</dt><dd>19K1933</dd></div>
+              <div><dt>罗马尼亚语</dt><dd>19K1934</dd></div>
+              <div><dt>俄语</dt><dd>19K1935</dd></div>
+              <div><dt>俄语（西里尔）</dt><dd>19K1936</dd></div>
+              <div><dt>塞尔维亚语（西里尔）</dt><dd>19K1937</dd></div>
+              <div><dt>斯洛伐克语</dt><dd>19K1938</dd></div>
+              <div><dt>西班牙语</dt><dd>19K1939</dd></div>
+              <div><dt>瑞典语 / 芬兰语</dt><dd>19K1940</dd></div>
+              <div><dt>瑞士法语 / 德语</dt><dd>19K1941</dd></div>
+              <div><dt>泰语</dt><dd>19K1942</dd></div>
+              <div><dt>土耳其语</dt><dd>19K1943</dd></div>
+              <div><dt>土耳其语</dt><dd>19K1944</dd></div>
+              <div><dt>美式国际</dt><dd>19K1946</dd></div>
+              <div><dt>南斯拉夫拉丁字母</dt><dd>19K1947</dd></div>
+              <div><dt>巴西葡萄牙语</dt><dd>19K1948</dd></div>
+            </dl>
+          </details>
+          <p><a href="https://ps-2.kev009.com/pccbbs/netvista/24p2928.pdf#page=188">IBM 地区版清单，第 188–189 页 ↗</a>　<a href="https://ps-2.kev009.com/pccbbs/netvista_pdf/24p2974.pdf#page=93">RAK III Lite 编号 ↗</a></p>
+        </details>
+        <details>
+          <summary>八颗彩键一样，为什么仍然连不上？</summary>
+          <p>IBM 原版驱动同时列出 III 和 IIIe。当前软件只匹配 IIIe 的 <code>04B3:300A</code>。<a href="https://www.ibm.com/support/pages/keyboard-and-mouse-accessories-ibm-intellistation-m-pro-type-6231-6849">Rapid Access III</a>（<code>04B3:3003</code>）与 Media Access Pro（<code>04B3:3004</code>）均未适配。</p>
+          <p>如果背标写着 <a href="https://thinkpad-museum.de/en/collection/sk8805/">SK-8805</a>，也请先查 USB 标识。尚未确认它能与 SK-8809 共用按键设置。</p>
+          <p><a href="https://usb-ids.gowdy.us/read/UD/04b3">核对 IBM USB 设备编号 ↗</a></p>
+        </details>
+        <details>
+          <summary>电子邮件和等待键有什么不同？</summary>
+          <p>两端按键还会发送系统事件。Windows 默认保留系统的等待键操作。macOS 和 Linux 可能同时触发系统动作。测试前先保存工作，按下等待键可能让电脑睡眠。</p>
+        </details>
+        <details>
+          <summary>可以用原厂键位图吗？</summary>
+          <p>这里的下载包默认使用自绘图。若你保留了原版 659 × 309 像素的 <code>BITMAP_101.png</code>，Windows 和 Linux 版可从程序旁的 <code>origres</code> 目录加载。macOS 版需在本地签名前将图片加入应用资源。更换图片不影响卷标尺寸。</p>
+        </details>
+        <details>
+          <summary>切换电脑后，按键设置会跟着走吗？</summary>
+          <p>设置保存在本机，不会写入键盘。更换电脑或移动目标文件后，需要在相应电脑上重新设置。网页上的试按和改名不会改变电脑设置。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div>
+        <div class="brand"><img src="mark.svg" width="40" alt="">Rapid Access</div>
+        <p>项目制作者 <strong>guehie</strong>　·　社区独立制作，与 IBM 无隶属关系。</p>
+      </div>
+      <div class="contact">
+        <a href="https://github.com/guehie">github.com/guehie ↗</a>
+        <a href="mailto:shenlaoshi@vip.163.com">shenlaoshi@vip.163.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
