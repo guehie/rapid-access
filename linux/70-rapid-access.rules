@@ -1,0 +1,2 @@
+# USB interface modalias includes vendor, product, interface class, protocol and number.
+SUBSYSTEM=="hidraw", SUBSYSTEMS=="usb", ATTRS{modalias}=="usb:v04B3p300Ad*ic03isc*ip00in01", TAG+="uaccess"
